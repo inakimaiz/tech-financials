@@ -321,14 +321,14 @@ tr.highlight-row td{background:var(--accent-dim2)!important}
 
 <footer>
   <div>
-    <strong>Fuentes:</strong> notas de prensa y 8-K/10-K (SEC EDGAR) e Investor Relations de Cisco (FY2024–FY2026), Palo Alto Networks (FY2025–26), NetApp (FY2025–26), F5 (FY2025–26) y HPE (FY2024–25).
+    <strong>Fuentes:</strong> notas de prensa y 8-K/10-K (SEC EDGAR) e Investor Relations de Cisco (FY2024–FY2026), Palo Alto Networks (FY2025–26), NetApp (FY2025–26), F5 (FY2025–26) y HPE (FY2024–26).
     FY no coincide con año natural: Cisco/PANW (jul), HPE (oct), F5 (sep), NetApp (abr), IBM/Fortinet/Akamai/Cloudflare (dic).
     Juniper adquirida por HPE en jul-2025. Teldat: sin cifras públicas contrastadas (N/D).
   </div>
   <div>
     <strong>Notas:</strong> M USD (Teldat, M EUR). EBITDA = resultado operativo + amortizaciones (estado de flujos). N/D = no disponible.
     <span style="color:var(--est)">■</span> Cifras con <strong>E</strong>: estimación o no contrastada todavía con fuente primaria (incl. IBM, Fortinet, Akamai, Cloudflare, Juniper y la mayoría de 2022–2024 en EBITDA, deuda, plantilla y valoración). No usar en documentos formales sin verificar.
-    Cisco FY2025 re-expresado en la nota de FY2026. Datos al 12-nov-2026.
+    Cisco FY2025 re-expresado en la nota de FY2026. Datos al 9-dic-2026.
   </div>
 </footer>
 
@@ -368,8 +368,9 @@ const COMPANIES = [
       // FY2024 real (cierre oct-2024). Net income $2.55B. Fuente: 8-K dic-2024
       2024: { ventas:30127, ebitda:4900, bop:2190, bai:2953, bdi:2579, deuda:15500, plantilla:68000, mktcap:22000 },
       // FY2025 real (cierre oct-2025, incluye Juniper). Fuente: IR HPE
-      2025: { ventas:34296, ebitda:null, bop:-437, bai:-285, bdi:57, deuda:18000, plantilla:82000, mktcap:26000 },
-      2026: { ventas:41000, ebitda:6800, bop:3500, bai:3200, bdi:2500, deuda:16500, plantilla:80000, mktcap:29000, est:true },
+      2025: { ventas:34296, ebitda:2300, bop:-437, bai:-285, bdi:57, deuda:22365, plantilla:82000, mktcap:26000 },
+      // FY2026 real (cierre 31-oct-2026). Fuente: 8-K 23-nov-2026 / nota de prensa Q4 FY26. EBITDA = 4.564 + D&A 3.456
+      2026: { ventas:46739, ebitda:8020, bop:4564, bai:4904, bdi:4433, deuda:18645, plantilla:null, mktcap:null },
     }
   },
   {
@@ -506,7 +507,7 @@ const COMPANIES = [
 const ALL = ['ventas','ebitda','bop','bai','bdi','deuda','plantilla','mktcap'];
 const VERIFIED = {
   cisco:  {2024:['ventas','ebitda','bop','bai','bdi','deuda'], 2025:['ventas','bop','bai','bdi','deuda','plantilla'], 2026:['ventas','ebitda','bop','bai','bdi','deuda']},
-  hpe:    {2024:['ventas','bop','bai','bdi'], 2025:['ventas','bop','bai','bdi']},
+  hpe:    {2024:['ventas','bop','bai','bdi'], 2025:['ventas','ebitda','bop','bai','bdi','deuda'], 2026:['ventas','ebitda','bop','bai','bdi','deuda']},
   panw:   {2025:['ventas','bop','bai','bdi','deuda','plantilla'], 2026:['ventas','bop','bai','bdi','deuda']},
   f5:     {2025:['ventas','ebitda','bop','bai','bdi','deuda','plantilla'], 2026:['ventas','ebitda','bop','bai','bdi','deuda']},
   netapp: {2025:['ventas','ebitda','bop','bai','bdi','deuda','plantilla'], 2026:['ventas','ebitda','bop','bai','bdi','deuda']},
